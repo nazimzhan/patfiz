@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Патфиз РУС - Усвоение веществ и метаболизм</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .block-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .block-btn {
+            padding: 12px;
+            background: #9b59b6;
+        }
+        .block-btn:hover {
+            background: #8e44ad;
+        }
+    </style>
+</head>
+<body>
+    <div id="start-screen" class="container">
+        <h1>Тест по Патфиз РУС</h1>
+        <h2>Усвоение веществ и метаболизм (30 вопросов)</h2>
+        
+        <div class="instructions">
+            <p><strong>Выберите режим тестирования:</strong></p>
+        </div>
+        
+        <div class="options">
+            <button onclick="startTest(5)">5 случайных вопросов</button>
+            <button onclick="startTest(10)">10 случайных вопросов</button>
+            <button onclick="startTest(20)">20 случайных вопросов</button>
+            <button onclick="startTest(30)">Все 30 вопросов</button>
+        </div>
+        
+        <div class="block-options">
+            <h3>Или выберите блок вопросов:</h3>
+            <div class="block-buttons">
+                <button class="block-btn" onclick="startBlock(1)">Вопросы 1-10</button>
+                <button class="block-btn" onclick="startBlock(2)">Вопросы 11-20</button>
+                <button class="block-btn" onclick="startBlock(3)">Вопросы 21-30</button>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <p><strong>Всего вопросов в базе: 30</strong></p>
+        </div>
+    </div>
+    
+    <div id="quiz-screen" class="container" style="display:none;">
+        <div class="header">
+            <div>Вопрос: <span id="current">1</span>/<span id="total">0</span></div>
+            <div>Правильно: <span id="score">0</span></div>
+            <div>Время: <span id="time">00:00</span></div>
+        </div>
+        
+        <div id="question-container"></div>
+        
+        <div class="controls">
+            <button id="next-btn" onclick="nextQuestion()">Далее</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        function startBlock(blockNumber) {
+            const start = (blockNumber - 1) * 10;
+            const end = blockNumber * 10;
+            const blockQuestions = quizData.slice(start, end);
+            startTestWithQuestions(blockQuestions);
+        }
+        
+        function startTestWithQuestions(questions) {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            
+            selectedQuestions = [...questions];
+            
+            document.getElementById('total').textContent = selectedQuestions.length;
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('current').textContent = 1;
+            
+            startTimer();
+            showQuestion();
+        }
+    </script>
+</body>
+</html>
